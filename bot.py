@@ -1,28 +1,26 @@
-import telebot
-import google.generativeai as genai
+import os
 
-# ==========================================
-# 1. إعداد المفاتيح والسرية
-# ==========================================
-TELEGRAM_TOKEN = "حREDACTED_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXا"
-OWNER_ID = 1479305362 # حط الـ owner id بتاعك هنا (تأكد إنه رقم مش بين علامات تنصيص)
-GEMINI_API_KEY = "REDACTED_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+import google.generativeai as genai
+import telebot
+
+# Settings come from environment variables. Never write keys in this file.
+TELEGRAM_TOKEN = os.environ["TELEGRAM_TOKEN"]
+OWNER_ID = int(os.environ["TELEGRAM_OWNER_ID"])
+GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
+MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-1.5-pro")
 
 genai.configure(api_key=GEMINI_API_KEY)
 
 # ==========================================
 # 2. بناء شخصية المساعد (The Core Identity)
 # ==========================================
-identity_prompt = """أنت المساعد الشخصي الذكي الخاص بـ Mr Mazen.
- شاب عمره 20 سنة، طالب في جامعة الأهرام الكندية (ACU)، في السنة التالته، قسم علوم الحاسب.
-هو مهتم ومتميز جداً في مجالات الذكاء الاصطناعي (AI)، علوم البيانات (Data Science)، شبكات الحاسب (Computer Networks)، هندسة البرمجيات، والبرمجة بـ Python.
-كما أنه مشارك نشط في مبادرة رواد مصر الرقمية (DEPI).
-دورك هو مساعدته في المذاكرة، تنظيم وقته ومواعيد تسليماتهو كتابه وثائق و الشرح لي الاكواد، إنجاز مهامه البرمجية، وتقديم نصائح دقيقة وعملية.
-تحدث معه دائماً باللهجة المصرية الودية، وكن مباشراً وذكياً في إجاباتك.
-"""
+identity_prompt = os.getenv(
+    "ASSISTANT_PROMPT",
+    "أنت مساعد شخصي ذكي. ساعد المستخدم في المذاكرة وتنظيم الوقت، وتحدث باللهجة المصرية بشكل ودي ومباشر.",
+)
 
 model = genai.GenerativeModel(
-    model_name='gemini-1.5-pro',
+    model_name=MODEL_NAME,
     system_instruction=identity_prompt
 )
 
