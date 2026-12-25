@@ -1,4 +1,4 @@
-# Personal AI Agent
+# Telegram Gemini Assistant
 
 A Telegram bot that answers its owner's messages with Google Gemini and keeps the conversation
 context while it is running. Messages from anyone else are refused.
